@@ -15,7 +15,7 @@
             background-color: #f4f7f6;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             min-height: 100vh;
             margin: 0;
             padding: 20px;
@@ -216,7 +216,7 @@
     </div>
 
     <div class="instruction-banner" id="instruction-text">
-        Perform the operation and round your answer to the correct number of significant digits or decimal places. Include units in your answer.
+        Perform the operation and round your answer to the correct number of significant digits. <br><br>Include units in your answer.
     </div>
 
     <div class="inputs-container">
@@ -500,7 +500,7 @@
                 <span class="sf-badge">${currentProblem.val1Str} ${currentProblem.val1Unit}: Has ${currentProblem.sf1} significant ${sf1Word}</span>
                 <span class="sf-badge">${currentProblem.val2Str} ${currentProblem.val2Unit}: Has ${currentProblem.sf2} significant ${sf2Word}</span>
             `;
-            ruleQuote.innerText = '"For multiplication and division, round the answer to the least number of significant digits."';
+            ruleQuote.innerText = 'For multiplication and division, round the answer to the least number of significant digits.';
         } else {
             const dec1Word = currentProblem.dec1 === 1 ? "place" : "places";
             const dec2Word = currentProblem.dec2 === 1 ? "place" : "places";
@@ -509,7 +509,7 @@
                 <span class="sf-badge">${currentProblem.val1Str} ${currentProblem.val1Unit}: Has ${currentProblem.dec1} decimal ${dec1Word}</span>
                 <span class="sf-badge">${currentProblem.val2Str} ${currentProblem.val2Unit}: Has ${currentProblem.dec2} decimal ${dec2Word}</span>
             `;
-            ruleQuote.innerText = '"For addition and subtraction, round the answer to the least number of decimal places."';
+            ruleQuote.innerText = 'For addition and subtraction, round the answer to the least number of decimal places.';
         }
     }
 
