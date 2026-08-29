@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations with Significant Digits Practice</title>
+    
+    <!-- KaTeX CDN for mathematical equation rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .quiz-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            width: 750px;
+            padding: 28px;
+            box-sizing: border-box;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+        .score-row {
+            display: flex;
+            justify-content: space-around;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 16px;
+        }
+        .correct { color: #2ecc71; }
+        .incorrect { color: #e74c3c; }
+        
+        .graphic-container {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px 16px;
+            position: relative;
+            background-color: #fff;
+            margin-bottom: 16px;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .id-badge {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 11px;
+            color: #aaa;
+            font-family: monospace;
+        }
+        
+        #latex-display {
+            font-size: 1.5em;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .feedback-explanation {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            border-top: 1px dashed #ddd;
+            padding-top: 12px;
+            margin-top: 4px;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .sf-badge {
+            background-color: #e8f4fc;
+            color: #2980b9;
+            border: 1px solid #bce0fd;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .rule-quote {
+            font-size: 0.88em;
+            font-style: italic;
+            color: #7f8c8d;
+            text-align: center;
+        }
+
+        .highlight-dec {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 0 2px;
+            border-radius: 2px;
+            border-bottom: 2px solid #ffeeba;
+        }
+        
+        .instruction-banner {
+            background-color: #ffe6dc;
+            color: #e65c00;
+            text-align: center;
+            padding: 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .inputs-container {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+        .input-group label {
+            width: 30%;
+            font-size: 0.95em;
+            color: #2980b9;
+        }
+        
+        .input-wrapper {
+            width: 70%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-group input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.95em;
+            box-sizing: border-box;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        
+        .feedback-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            background-color: transparent;
+            flex-shrink: 0;
+        }
+        .dot-correct { background-color: #2ecc71; }
+        .dot-incorrect { background-color: #e74c3c; }
+        .dot-syntax { 
+            background-color: #f1c40f; 
+            box-shadow: 0 0 8px #f1c40f;
+        }
+        
+        .button-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-submit { background-color: #3498db; color: white; }
+        .btn-submit:hover { background-color: #2980b9; }
+        .btn-reset { background-color: #e67e22; color: white; }
+        .btn-reset:hover { background-color: #d35400; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-card">
+    <h2>Operations with Significant Digits</h2>
+    
+    <div class="score-row">
+        <span class="correct">Correct: <span id="correct-count">0</span></span>
+        <span class="incorrect">Incorrect: <span id="incorrect-count">0</span></span>
+    </div>
+
+    <div class="graphic-container">
+        <span class="id-badge">ID: <span id="sim-id">---------</span></span>
+        <div id="latex-display"></div>
+        <div class="feedback-explanation" id="feedback-exp">
+            <div class="badge-row" id="badge-row"></div>
+            <div class="rule-quote" id="rule-quote"></div>
+        </div>
+    </div>
+
+    <div class="instruction-banner" id="instruction-text">
+        Perform the operation and round your answer to the correct number of significant digits or decimal places. Include units in your answer.
+    </div>
+
+    <div class="inputs-container">
+        <div class="input-group">
+            <label for="input-ans">Calculated Result:</label>
+            <div class="input-wrapper">
+                <input type="text" id="input-ans" placeholder="e.g. 2.0 m" autocomplete="off">
+                <span class="feedback-dot" id="dot-ans"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="button-row">
+        <button class="btn btn-submit" onclick="checkAnswers()">Submit Answer</button>
+        <button class="btn btn-reset" onclick="generateNewProblem()">Next/Reset Scenario</button>
+    </div>
+</div>
+
+<script>
+    let correctTotal = 0;
+    let incorrectTotal = 0;
+    let sessionId = ""; 
+
+    let currentProblem = {
+        category: "", // "add_sub" or "mult_div"
+        expectedString: "", 
+        expectedValue: 0,
+        expectedUnit: "",
+        latexEquation: "",
+        val1Str: "",
+        val2Str: "",
+        val1Unit: "",
+        val2Unit: "",
+        sf1: 0,
+        sf2: 0,
+        dec1: 0,
+        dec2: 0,
+        opSymbol: ""
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+        sessionId = generateId();
+        document.getElementById("sim-id").innerText = sessionId;
+        generateNewProblem();
+    });
+
+    function generateId() {
+        const now = new Date();
+        const fullYearString = String(now.getFullYear());
+        const yearDigit = fullYearString.charAt(fullYearString.length - 1);
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const randomDigits = String(Math.floor(1000 + Math.random() * 9000));
+        return `${yearDigit}${month}${day}${randomDigits}`;
+    }
+
+    function countSigFigs(numStr) {
+        let str = numStr.trim().replace('-', '');
+        if (str.includes('.')) {
+            str = str.replace('.', '').replace(/^0+/, '');
+            return str.length;
+        } else {
+            str = str.replace(/^0+/, '').replace(/0+$/, '');
+            return str.length;
+        }
+    }
+
+    function countDecimals(numStr) {
+        if (!numStr.includes('.')) return 0;
+        return numStr.split('.')[1].length;
+    }
+
+    function isAmbiguousStandard(num, targetSF) {
+        if (num % 1 !== 0) return false;
+        let str = Math.abs(num).toString();
+        if (!str.endsWith('0')) return false;
+        let actualSF = countSigFigs(str);
+        return actualSF !== targetSF;
+    }
+
+    function roundToSigFigs(num, sf) {
+        if (num === 0) return "0";
+        let d = Math.ceil(Math.log10(num < 0 ? -num : num));
+        let power = sf - d;
+        let magnitude = Math.pow(10, power);
+        let shifted = Math.round(num * magnitude);
+        let unscaled = shifted / magnitude;
+        
+        let str = unscaled.toString();
+        let currentSF = countSigFigs(str);
+        
+        if (currentSF < sf) {
+            if (!str.includes('.')) str += '.';
+            while (countSigFigs(str) < sf) {
+                str += '0';
+            }
+        }
+        return str;
+    }
+
+    function roundToDecimals(num, decimals) {
+        let factor = Math.pow(10, decimals);
+        return (Math.round(num * factor) / factor).toFixed(decimals);
+    }
+
+    function generateNewProblem() {
+        const submitBtn = document.querySelector(".btn-submit");
+        submitBtn.innerText = "Submit Answer";
+        submitBtn.style.backgroundColor = "#3498db"; 
+
+        let inputEl = document.getElementById("input-ans");
+        let dotEl = document.getElementById("dot-ans");
+        inputEl.disabled = false;
+        inputEl.value = "";
+        inputEl.style.backgroundColor = "#fff";
+        inputEl.onclick = null;
+        dotEl.className = "feedback-dot";
+
+        document.getElementById("feedback-exp").style.display = "none";
+
+        let validScenario = false;
+
+        while (!validScenario) {
+            let isAddSub = Math.random() < 0.5;
+
+            if (isAddSub) {
+                currentProblem.category = "add_sub";
+                currentProblem.expectedUnit = "m";
+                currentProblem.val1Unit = "m";
+                currentProblem.val2Unit = "m";
+
+                let isAddition = Math.random() < 0.5;
+                let dec1 = Math.floor(Math.random() * 4); // 0, 1, 2, 3
+                let dec2 = Math.floor(Math.random() * 4); 
+                
+                let val1 = (Math.random() * 80 + 10).toFixed(dec1);
+                let val2 = (Math.random() * 40 + 5).toFixed(dec2);
+
+                let num1 = parseFloat(val1);
+                let num2 = parseFloat(val2);
+
+                if (!isAddition && num1 < num2) {
+                    let temp = val1; val1 = val2; val2 = temp;
+                    let tempN = num1; num1 = num2; num2 = tempN;
+                    let tempD = dec1; dec1 = dec2; dec2 = tempD;
+                }
+
+                let rawAns = isAddition ? (num1 + num2) : (num1 - num2);
+                let targetDecimals = Math.min(dec1, dec2);
+                let formattedAns = roundToDecimals(rawAns, targetDecimals);
+
+                currentProblem.val1Str = val1;
+                currentProblem.val2Str = val2;
+                currentProblem.dec1 = dec1;
+                currentProblem.dec2 = dec2;
+                currentProblem.opSymbol = isAddition ? "+" : "-";
+
+                currentProblem.expectedString = formattedAns;
+                currentProblem.expectedValue = parseFloat(formattedAns);
+
+                currentProblem.latexEquation = `d = ${val1}\\text{ m} ${currentProblem.opSymbol} ${val2}\\text{ m}`;
+                validScenario = true;
+
+            } else {
+                currentProblem.category = "mult_div";
+                let targets = ['v', 'd', 't'];
+                let targetVar = targets[Math.floor(Math.random() * 3)];
+
+                let dec1 = Math.floor(Math.random() * 3); 
+                let dec2 = Math.floor(Math.random() * 3);
+
+                let val1Str = (Math.random() * 80 + 10).toFixed(dec1);
+                let val2Str = (Math.random() * 8 + 2).toFixed(dec2);
+
+                if (!val1Str.includes('.') && val1Str.endsWith('0')) val1Str = (parseInt(val1Str) + 3).toString();
+                if (!val2Str.includes('.') && val2Str.endsWith('0')) val2Str = (parseInt(val2Str) + 1).toString();
+
+                let sf1 = countSigFigs(val1Str);
+                let sf2 = countSigFigs(val2Str);
+                let targetSF = Math.min(sf1, sf2);
+
+                let num1 = parseFloat(val1Str);
+                let num2 = parseFloat(val2Str);
+                let rawAns = 0;
+
+                if (targetVar === 'v') {
+                    currentProblem.expectedUnit = "m/s";
+                    currentProblem.val1Unit = "m";
+                    currentProblem.val2Unit = "s";
+                    rawAns = num1 / num2; 
+                    currentProblem.latexEquation = `v = \\frac{d}{t} = \\frac{${val1Str}\\text{ m}}{${val2Str}\\text{ s}}`;
+                } else if (targetVar === 'd') {
+                    currentProblem.expectedUnit = "m";
+                    currentProblem.val1Unit = "m/s";
+                    currentProblem.val2Unit = "s";
+                    rawAns = num1 * num2; 
+                    currentProblem.latexEquation = `d = v \\times t = (${val1Str}\\text{ m/s}) \\times (${val2Str}\\text{ s})`;
+                } else {
+                    currentProblem.expectedUnit = "s";
+                    currentProblem.val1Unit = "m";
+                    currentProblem.val2Unit = "m/s";
+                    rawAns = num1 / num2; 
+                    currentProblem.latexEquation = `t = \\frac{d}{v} = \\frac{${val1Str}\\text{ m}}{${val2Str}\\text{ m/s}}`;
+                }
+
+                let formattedAns = roundToSigFigs(rawAns, targetSF);
+                let numAns = parseFloat(formattedAns);
+
+                if (!isAmbiguousStandard(numAns, targetSF)) {
+                    currentProblem.val1Str = val1Str;
+                    currentProblem.val2Str = val2Str;
+                    currentProblem.sf1 = sf1;
+                    currentProblem.sf2 = sf2;
+
+                    currentProblem.expectedString = formattedAns;
+                    currentProblem.expectedValue = numAns;
+                    validScenario = true;
+                }
+            }
+        }
+
+        // Generic placeholders based on unit
+        document.getElementById("input-ans").placeholder = `e.g. 2.0 ${currentProblem.expectedUnit}`;
+        renderLaTeX();
+    }
+
+    function renderLaTeX() {
+        const container = document.getElementById("latex-display");
+        katex.render(currentProblem.latexEquation, container, {
+            throwOnError: false,
+            displayMode: true
+        });
+    }
+
+    function parseUserInput(val) {
+        let rawText = val.trim();
+        const units = ["m/s", "m", "s"];
+        
+        let matchedUnit = "";
+        let missingSpace = false;
+        let numText = rawText;
+
+        // Check unit suffix and spacing directly
+        for (let u of units) {
+            if (rawText.endsWith(u)) {
+                matchedUnit = u;
+                let numPart = rawText.slice(0, -u.length);
+                if (/\s+$/.test(numPart)) {
+                    numText = numPart.trim();
+                } else {
+                    missingSpace = true;
+                    numText = numPart;
+                }
+                break;
+            }
+        }
+
+        let num = parseFloat(numText);
+
+        return {
+            num: num,
+            numStr: numText,
+            unit: matchedUnit,
+            missingSpace: missingSpace,
+            isValidNum: !isNaN(num)
+        };
+    }
+
+    function showFeedbackDisplay() {
+        const expContainer = document.getElementById("feedback-exp");
+        const badgeRow = document.getElementById("badge-row");
+        const ruleQuote = document.getElementById("rule-quote");
+
+        expContainer.style.display = "flex";
+
+        if (currentProblem.category === "mult_div") {
+            const sf1Word = currentProblem.sf1 === 1 ? "figure" : "figures";
+            const sf2Word = currentProblem.sf2 === 1 ? "figure" : "figures";
+
+            badgeRow.innerHTML = `
+                <span class="sf-badge">${currentProblem.val1Str} ${currentProblem.val1Unit}: Has ${currentProblem.sf1} significant ${sf1Word}</span>
+                <span class="sf-badge">${currentProblem.val2Str} ${currentProblem.val2Unit}: Has ${currentProblem.sf2} significant ${sf2Word}</span>
+            `;
+            ruleQuote.innerText = '"For multiplication and division, round the answer to the least number of significant digits."';
+        } else {
+            const dec1Word = currentProblem.dec1 === 1 ? "place" : "places";
+            const dec2Word = currentProblem.dec2 === 1 ? "place" : "places";
+
+            badgeRow.innerHTML = `
+                <span class="sf-badge">${currentProblem.val1Str} ${currentProblem.val1Unit}: Has ${currentProblem.dec1} decimal ${dec1Word}</span>
+                <span class="sf-badge">${currentProblem.val2Str} ${currentProblem.val2Unit}: Has ${currentProblem.dec2} decimal ${dec2Word}</span>
+            `;
+            ruleQuote.innerText = '"For addition and subtraction, round the answer to the least number of decimal places."';
+        }
+    }
+
+    function checkAnswers() {
+        const submitBtn = document.querySelector(".btn-submit");
+        const inputEl = document.getElementById("input-ans");
+        const dotEl = document.getElementById("dot-ans");
+
+        if (submitBtn.innerText === "Next Problem") {
+            generateNewProblem();
+            return;
+        }
+
+        let parsed = parseUserInput(inputEl.value);
+
+        // 1. Syntax / Formatting Check (Yellow Dot - Student gets another try)
+        if (!parsed.isValidNum || parsed.unit !== currentProblem.expectedUnit || parsed.missingSpace) {
+            dotEl.className = "feedback-dot dot-syntax";
+            let userStr = inputEl.value.split(" (")[0];
+
+            let errorMsg = "";
+            if (parsed.missingSpace && parsed.unit === currentProblem.expectedUnit) {
+                errorMsg = `Include a space before unit '${currentProblem.expectedUnit}'`;
+            } else if (!parsed.isValidNum) {
+                errorMsg = `Enter a valid numerical value with unit '${currentProblem.expectedUnit}'`;
+            } else {
+                errorMsg = `Enter a value with unit '${currentProblem.expectedUnit}'`;
+            }
+
+            inputEl.value = `${userStr} (${errorMsg})`;
+            inputEl.onclick = function() { 
+                if (this.value.includes("(")) this.value = this.value.split(" (")[0]; 
+            };
+            return;
+        }
+
+        // 2. Strict Rounding & Math Evaluation
+        let isStringExact = (parsed.numStr === currentProblem.expectedString);
+
+        if (isStringExact) {
+            correctTotal++;
+            document.getElementById("correct-count").innerText = correctTotal;
+            dotEl.className = "feedback-dot dot-correct";
+            inputEl.disabled = true;
+
+            showFeedbackDisplay();
+
+            submitBtn.innerText = "Next Problem";
+            submitBtn.style.backgroundColor = "#2ecc71";
+        } else {
+            // Immediate Incorrect Response (Red Dot - No second try for rounding errors)
+            incorrectTotal++;
+            document.getElementById("incorrect-count").innerText = incorrectTotal;
+            dotEl.className = "feedback-dot dot-incorrect";
+            
+            let rawText = parsed.numStr;
+            inputEl.value = `${rawText} ${parsed.unit} (Expected: ${currentProblem.expectedString} ${currentProblem.expectedUnit})`;
+            inputEl.disabled = true;
+
+            showFeedbackDisplay();
+
+            submitBtn.innerText = "Next Problem";
+            submitBtn.style.backgroundColor = "#e74c3c";
+        }
+    }
+</script>
+
+</body>
+</html>
